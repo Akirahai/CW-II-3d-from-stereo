@@ -1,0 +1,189 @@
+============================================================
+Task 4: Epipolar Line Computation
+============================================================
+
+Detected 6 circles in view 0:
+  Circle 1: center=(452, 218), radius=31
+  Circle 2: center=(242, 166), radius=27
+  Circle 3: center=(320, 169), radius=24
+  Circle 4: center=(415, 172), radius=19
+  Circle 5: center=(88, 235), radius=32
+  Circle 6: center=(224, 169), radius=23
+
+Detected 6 circles in view 1:
+  Circle 1: center=(320, 74), radius=25
+  Circle 2: center=(248, 88), radius=19
+  Circle 3: center=(232, 133), radius=26
+  Circle 4: center=(212, 205), radius=32
+  Circle 5: center=(217, 185), radius=36
+  Circle 6: center=(359, 313), radius=39
+
+Computing Fundamental Matrix...
+
+Essential Matrix E:
+[[  2.81476208  11.46775996  12.00215961]
+ [  9.49846637  -0.03795489  13.84457992]
+ [  9.79910661 -16.77035905   2.76891598]]
+
+Fundamental Matrix F:
+[[ 1.63435162e-05  6.65859193e-05  7.75178543e-03]
+ [ 5.51514958e-05 -2.20379701e-07  1.57923116e-02]
+ [ 5.18176839e-03 -6.16319240e-02 -1.35585391e+00]]
+
+Drawing epipolar lines:
+  Circle 1 at (452, 218) → Line: [0.0297x + 0.0407y + -12.4495 = 0]
+  Circle 2 at (242, 166) → Line: [0.0228x + 0.0291y + -10.3328 = 0]
+  Circle 3 at (320, 169) → Line: [0.0242x + 0.0334y + -10.1135 = 0]
+  Circle 4 at (415, 172) → Line: [0.0260x + 0.0386y + -9.8061 = 0]
+  Circle 5 at (88, 235) → Line: [0.0248x + 0.0206y + -15.3834 = 0]
+  Circle 6 at (224, 169) → Line: [0.0227x + 0.0281y + -10.6109 = 0]
+
+ Saved: num6_rad10-16_sep4-8_task4_view0_colored.png (circles with colored labels)
+Saved: num6_rad10-16_sep4-8_task4_view1_epilines.png (epipolar lines with matching colors)
+============================================================
+
+
+============================================================
+Task 5: Find Correspondences
+============================================================
+Match: View0 Circle 1 (452, 218): View1 Circle 1, distance=0.991 px
+Match: View0 Circle 2 (242, 166): View1 Circle 5, distance=0.267 px
+Match: View0 Circle 3 (320, 169): View1 Circle 3, distance=1.172 px
+Match: View0 Circle 4 (415, 172): View1 Circle 2, distance=0.842 px
+Match: View0 Circle 5 (88, 235): View1 Circle 6, distance=0.643 px
+Match: View0 Circle 6 (224, 169): View1 Circle 4, distance=1.203 px
+
+ Found 6 correspondences
+============================================================
+
+
+============================================================
+Task 6: 3-D Reconstruction of Sphere Centres
+============================================================
+
+Reconstructing 3D sphere centers:
+ Sphere 1: View0(452, 218):  View1(320, 74) -> 3D: (6.073, 1.311, -0.044)
+ Sphere 2: View0(242, 166):  View1(217, 185) -> 3D: (-4.047, 1.446, -3.949)
+ Sphere 3: View0(320, 169):  View1(232, 133) -> 3D: (0.043, 1.232, -4.044)
+ Sphere 4: View0(415, 172):  View1(248, 88) -> 3D: (5.066, 0.959, -3.999)
+ Sphere 5: View0(88, 235):  View1(359, 313) -> 3D: (-10.015, 1.604, 1.250)
+ Sphere 6: View0(224, 169):  View1(212, 205) -> 3D: (-5.013, 1.260, -3.994)
+
+Reconstructed 6 3D sphere centers
+============================================================
+
+
+============================================================
+Task 7: Evaluate and Display Centres
+============================================================
+
+Error Analysis:
+Estimated    Ground Truth    Error (units)
+---------------------------------------------
+Sphere Center 1    : GT 1            0.1232
+  Estimated: (6.073, 1.311, -0.044)
+  Ground Truth: (6.000, 1.400, 0.000)
+
+Sphere Center 2    : GT 2            0.0833
+  Estimated: (-4.047, 1.446, -3.949)
+  Ground Truth: (-4.000, 1.400, -4.000)
+
+Sphere Center 3    : GT 5            0.0697
+  Estimated: (0.043, 1.232, -4.044)
+  Ground Truth: (0.000, 1.200, -4.000)
+
+Sphere Center 4    : GT 3            0.0776
+  Estimated: (5.066, 0.959, -3.999)
+  Ground Truth: (5.000, 1.000, -4.000)
+
+Sphere Center 5    : GT 4            0.3228
+  Estimated: (-10.015, 1.604, 1.250)
+  Ground Truth: (-10.000, 1.400, 1.000)
+
+Sphere Center 6    : GT 6            0.0614
+  Estimated: (-5.013, 1.260, -3.994)
+  Ground Truth: (-5.000, 1.200, -4.000)
+
+
+Mean Center Error: 0.1230 units
+Displaying ground truth (red) and estimated (blue) sphere centers...
+[Open3D WARNING] [ViewControl] SetViewPoint() failed because window height and width are not set.
+
+Completed evaluation of 6 sphere centers
+============================================================
+
+
+============================================================
+Task 8: Estimate Sphere Radii
+============================================================
+d_3d: 20.984640257869113
+circles0: [[452 218  31]
+ [242 166  27]
+ [320 169  24]
+ [415 172  19]
+ [ 88 235  32]
+ [224 169  23]]
+d_3d: 24.331697906053705
+circles0: [[452 218  31]
+ [242 166  27]
+ [320 169  24]
+ [415 172  19]
+ [ 88 235  32]
+ [224 169  23]]
+d_3d: 24.07558950339284
+circles0: [[452 218  31]
+ [242 166  27]
+ [320 169  24]
+ [415 172  19]
+ [ 88 235  32]
+ [224 169  23]]
+d_3d: 24.54620445748049
+circles0: [[452 218  31]
+ [242 166  27]
+ [320 169  24]
+ [415 172  19]
+ [ 88 235  32]
+ [224 169  23]]
+d_3d: 21.31771688368162
+circles0: [[452 218  31]
+ [242 166  27]
+ [320 169  24]
+ [415 172  19]
+ [ 88 235  32]
+ [224 169  23]]
+d_3d: 24.544281432904853
+circles0: [[452 218  31]
+ [242 166  27]
+ [320 169  24]
+circles0: [[452 218  31]
+ [242 166  27]
+ [320 169  24]
+ [242 166  27]
+ [320 169  24]
+ [320 169  24]
+ [415 172  19]
+ [415 172  19]
+ [ 88 235  32]
+ [224 169  23]]
+ [224 169  23]]
+ Sphere 1: Estimated Radius = 1.568, Ground Truth Radius = 1.400
+ Sphere 1: Estimated Radius = 1.568, Ground Truth Radius = 1.400
+ Sphere 2: Estimated Radius = 1.583, Ground Truth Radius = 1.400
+ Sphere 3: Estimated Radius = 1.392, Ground Truth Radius = 1.000
+ Sphere 4: Estimated Radius = 1.124, Ground Truth Radius = 1.400
+ Sphere 5: Estimated Radius = 1.644, Ground Truth Radius = 1.200
+ Sphere 6: Estimated Radius = 1.360, Ground Truth Radius = 1.200
+ Sphere 5: Estimated Radius = 1.644, Ground Truth Radius = 1.200
+ Sphere 6: Estimated Radius = 1.360, Ground Truth Radius = 1.200
+ Sphere 6: Estimated Radius = 1.360, Ground Truth Radius = 1.200
+
+============================================================
+Task 9: Evaluate and Display Sphere Radii
+ Sphere 1: Radius Error = 0.168
+ Sphere 2: Radius Error = 0.183
+ Sphere 3: Radius Error = 0.392
+ Sphere 4: Radius Error = 0.276
+ Sphere 5: Radius Error = 0.444
+ Sphere 6: Radius Error = 0.160
+
+Mean Radius Error: 0.2705 units
